@@ -45,10 +45,10 @@ class Robot():
         pass
 
     def left(self):
-        pass
+        self.f = self.headings[self.headings.index(self.f) - 1 % 4]
 
     def right(self):
-        pass
+        self.f = self.headings[self.headings.index(self.f) + 1 % 4]
 
     def report(self):
         print(f" - Robot Position: {self.x}, {self.y}, {self.f} - ")
@@ -74,9 +74,9 @@ def main():
                 case "MOVE":
                     pass
                 case "LEFT":
-                    pass
+                    robot.left()
                 case "RIGHT":
-                    pass
+                    robot.right()
                 case "REPORT":
                     robot.report()
                 case _:
