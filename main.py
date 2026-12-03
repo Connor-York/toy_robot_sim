@@ -1,19 +1,17 @@
 #!/usr/bin/env python3
 
+def check_bound(x,y):
+    world_size = (5,5)
+    return (0 <= x <= world_size[0]) and (0 <= y <= world_size[1])
+
 
 class Robot():
 
-    def __init__(self, world_size):
+    def __init__(self):
 
         # World information
-        self.bx, self.by = world_size
         self.headings = ["NORTH", "EAST", "SOUTH", "WEST"]
-        self.moves = {
-                "NORTH": (0, 1),
-                "EAST":  (1, 0),
-                "SOUTH": (0, -1),
-                "WEST":  (-1, 0)
-            }
+
 
         # Robot Position
         self.x = None
@@ -30,7 +28,7 @@ class Robot():
         y = int(comm[1])
         f = comm[2]
 
-        if not self.check_bound(x, y):
+        if not check_bound(x, y):
             print(f" - ERROR: placement {x,y} out of bounds - ")
         elif f not in self.headings:
             print(f" - ERROR: {f} is not a valid heading, try: {self.headings} - ")
@@ -39,10 +37,24 @@ class Robot():
             self.y = y
             self.f = f
 
-            
-
     def move(self):
-        pass
+        moves = {
+                "NORTH": (0, 1),
+                "EAST":  (1, 0),
+                "SOUTH": (0, -1),
+                "WEST":  (-1, 0)
+            }
+        step = moves[self.f]
+
+        new_x = self.x + step[0]
+        new_y = self.y + step[1]
+
+        if check_bound(new_x, new_y):
+            self.x = new_x
+            self.y = new_y
+        else:
+            print(f" - ERROR: move {new_x,new_y} out of bounds - ")
+
 
     def left(self):
         self.f = self.headings[self.headings.index(self.f) - 1 % 4]
@@ -53,16 +65,10 @@ class Robot():
     def report(self):
         print(f" - Robot Position: {self.x}, {self.y}, {self.f} - ")
 
-    def check_bound(self,x,y):
-        return (0 <= x <= self.bx) and (0 <= y <= self.by)
-
-
 
 def main():
-    # boundaries for checking the world size, (x,y)
-    world_size = (5,5)
 
-    robot = Robot(world_size)
+    robot = Robot()
     print("Enter command: ")
 
     while True: 
@@ -72,7 +78,7 @@ def main():
                 case "PLACE":
                     robot.place(command[1])
                 case "MOVE":
-                    pass
+                    robot.move()
                 case "LEFT":
                     robot.left()
                 case "RIGHT":
