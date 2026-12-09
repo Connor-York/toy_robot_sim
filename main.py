@@ -32,14 +32,14 @@ class Robot():
             x = int(comm[0])
             y = int(comm[1])
         except:
-            print(" - ERROR: input must be PLACE X,Y,F -\n")
+            print(f" - ERROR: input must be PLACE X,Y,F where X,Y are integers -\n")
             return
         f = comm[2].strip()
 
         if not check_bound(x, y):
             print(f" - ERROR: placement {x,y} out of bounds -\n")
         elif f not in self.headings:
-            print(f" - ERROR: {f} is not a valid heading, try: {self.headings} -\n")
+            print(f" - ERROR: {f} is not a valid heading, try: {self.headings[0]}, {self.headings[1]}, {self.headings[2]}, or {self.headings[3]} -\n")
         else:
             self.x = x
             self.y = y

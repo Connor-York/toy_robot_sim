@@ -15,4 +15,17 @@ def test_place_input_format(command, e_x, e_y, e_f):
     assert robot.y == e_y
     assert robot.f == e_f
 
+# test input for 
+@pytest.mark.parametrize("command, e_x, e_y, e_f", [
+    ("place 1,2,3", None, None, None), ("place 0.2,0.3,north", None, None, None)
+])
+def test_place_input_values(command, e_x, e_y, e_f):
+    robot = Robot()
+
+    command_func(command, robot)
+
+    assert robot.x == e_x
+    assert robot.y == e_y
+    assert robot.f == e_f
+
 
