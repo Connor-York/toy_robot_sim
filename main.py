@@ -87,7 +87,12 @@ def command_func(command, robot):
     if command[0] == "PLACE" or robot.x is not None:
         match command[0]:
             case "PLACE":
-                robot.place(command[1])
+                try:
+                    robot.place(command[1])
+                except IndexError:
+                    print(" - ERROR: input must be PLACE X,Y,F -\n")
+                except Exception as e:
+                    print(f" - ERROR: {type(e).__name__}: {e} -\n")
             case "MOVE":
                 robot.move()
             case "LEFT":
