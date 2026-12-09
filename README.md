@@ -27,23 +27,23 @@ QUIT          Exit program
 
 Below is a list of potential command chains, and the result of their final REPORT command. Note, the final one includes a series of invalid commands which would provide an error message and be ignored by the robot, resulting in the reported final position.
 
-'''
+```
 PLACE 0,0,NORTH
 MOVE
 REPORT
 
 Output:  - Robot Position: 0, 1, NORTH -
-'''
+```
 
-'''
+```
 PLACE 0,0,NORTH
 LEFT
 REPORT
 
 Output:  - Robot Position: 0, 0, WEST -
-'''
+```
 
-'''
+```
 MOVE
 PLACE 0,3,WEST
 MOVE
@@ -53,7 +53,7 @@ MOVE
 REPORT
 
 Output:  - Robot Position: 0, 4, NORTH -
-'''
+```
 
 ## Testing
 
