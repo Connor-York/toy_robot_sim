@@ -71,13 +71,13 @@ class Robot():
         """
         Rotates the robot left by 90deg using the list of headings defined in __init__()
         """
-        self.f = self.headings[self.headings.index(self.f) - 1 % 4]
+        self.f = self.headings[(self.headings.index(self.f) - 1) % 4]
 
     def right(self):
         """
         Rotates the robot right by 90deg using the list of headings defined in __init__()
         """
-        self.f = self.headings[self.headings.index(self.f) + 1 % 4]
+        self.f = self.headings[(self.headings.index(self.f) + 1) % 4]
 
     def report(self):
         """

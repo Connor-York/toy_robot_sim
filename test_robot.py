@@ -15,9 +15,9 @@ def test_place_input_format(command, e_x, e_y, e_f):
     assert robot.y == e_y
     assert robot.f == e_f
 
-# test input for 
+# test input for invalid "place" inputs: non integers for x,y and invalid headings
 @pytest.mark.parametrize("command, e_x, e_y, e_f", [
-    ("place 1,2,3", None, None, None), ("place 0.2,0.3,north", None, None, None)
+    ("place 1,2,3", None, None, None), ("place 0.2,0.3,north", None, None, None), ("place alpha,beta,north", None, None, None)
 ])
 def test_place_input_values(command, e_x, e_y, e_f):
     robot = Robot()
@@ -29,3 +29,58 @@ def test_place_input_values(command, e_x, e_y, e_f):
     assert robot.f == e_f
 
 
+# test for commands before place
+@pytest.mark.parametrize("command, e_x, e_y, e_f", [
+    ("report", None, None, None), ("move", None, None, None), ("left", None, None, None), ("right", None, None, None)
+])
+def test_commands_before_place(command, e_x, e_y, e_f):
+    robot = Robot()
+
+    command_func(command, robot)
+
+    assert robot.x == e_x
+    assert robot.y == e_y
+    assert robot.f == e_f
+
+# test boundaries
+@pytest.mark.parametrize("x,y,expected", [
+    (0, 0, True), (4, 4, True), (-1, 0, False), (0, 5, False), (5, 0, False),
+])
+def test_check_bound(x, y, expected):
+    assert check_bound(x, y) is expected
+
+def test_place_out_of_bounds_ignored():
+    robot = Robot()
+    robot.place("5,5,NORTH")
+    assert robot.x is None
+
+def test_move_blocked_at_edge():
+    robot = Robot()
+    robot.place("0,4,NORTH")
+    robot.move()
+    assert (robot.x, robot.y) == (0, 4)
+
+# tests for rotations
+def test_rotation_loop_left():
+    robot = Robot()
+    robot.place("3,3,NORTH")
+
+    for i in range(4):
+        robot.left()
+
+    assert robot.f == "NORTH"
+    assert (robot.x, robot.y) == (3,3)
+
+def test_rotation_loop_right():
+    robot = Robot()
+    robot.place("3,3,NORTH")
+
+    for i in range(4):
+        robot.right()
+
+    assert robot.f == "NORTH"
+    assert (robot.x, robot.y) == (3,3)
+
+# test for invalid commands after first placement
+
+# test for example command lists
