@@ -1,4 +1,5 @@
 #!/usr/bin/env python3
+import sys
 
 def check_bound(x,y):
     """
@@ -81,6 +82,30 @@ class Robot():
         print(f" - Robot Position: {self.x}, {self.y}, {self.f} -\n")
 
 
+def command_func(command, robot):
+    command = command.upper().strip().split(' ',maxsplit=1)
+    if command[0] == "PLACE" or robot.x is not None:
+        match command[0]:
+            case "PLACE":
+                robot.place(command[1])
+            case "MOVE":
+                robot.move()
+            case "LEFT":
+                robot.left()
+            case "RIGHT":
+                robot.right()
+            case "REPORT":
+                robot.report()
+            case "QUIT":
+                quit()
+            case _:
+                print(" - ERROR: unrecognised input -\n")
+    elif command[0] == "QUIT":
+        sys.exit()
+    else:
+        print(" - First command must be 'PLACE X,Y,F' -\n")
+
+
 def main():
 
     robot = Robot()
@@ -98,30 +123,9 @@ REPORT        Output current robot position as X,Y,F
 QUIT          Exit program
 """)
     print("Enter command: ")
-
-
     while True: 
-        command = input("> ").upper().strip().split(' ',maxsplit=1)
-        if command[0] == "PLACE" or robot.x is not None:
-            match command[0]:
-                case "PLACE":
-                    robot.place(command[1])
-                case "MOVE":
-                    robot.move()
-                case "LEFT":
-                    robot.left()
-                case "RIGHT":
-                    robot.right()
-                case "REPORT":
-                    robot.report()
-                case "QUIT":
-                    quit()
-                case _:
-                    print(" - ERROR: unrecognised input -\n")
-        elif command[0] == "QUIT":
-            quit()
-        else:
-            print(" - First command must be 'PLACE X,Y,F' -\n")
+        command = input("> ")
+        command_func(command,robot)
 
 
         
