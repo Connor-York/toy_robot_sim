@@ -1,6 +1,8 @@
 # toy_robot_sim
 An example toy robot simulator, providing a 5x5 grid for a robot to move around following simple commands.
 
+Requires Python 3.10+.
+
 ## Instructions
 
 ```
@@ -15,6 +17,7 @@ You must enter a single command at a time, any commands prior to the first "PLAC
 
 Commands are case insensitive but must follow the formats below:
 
+```
 PLACE X,Y,F   Place the robot at coords X,Y facing F
                 (F is NORTH, EAST, SOUTH or WEST, and X,Y must be integers)
 LEFT          Turn 90 degrees left
@@ -22,6 +25,7 @@ RIGHT         Turn 90 degrees right
 MOVE          Move one cell in the current facing
 REPORT        Output current robot position as X,Y,F
 QUIT          Exit program
+```
 
 ## Examples
 
@@ -62,4 +66,4 @@ pip install -r requirements-dev.txt
 pytest
 ```
 
-test_robot.py includes a series of unit tests implemented using the *pytest* library, the main program has no additional requirements. 
+The simulator itself uses only the standard library. `pytest` is needed only to run the tests.

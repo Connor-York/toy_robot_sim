@@ -2,7 +2,7 @@ import pytest
 from main import Robot, check_bound, command_func
 
 
-# test format of input for spaces, caps, apostraphes 
+# test format of input for spaces, caps, commas 
 @pytest.mark.parametrize("command, e_x, e_y, e_f", [
     ("place1,2,3", None, None, None), ("place 1,2,north", 1,2,"NORTH"), ("PLACE 1,2,NORTH", 1,2,"NORTH"), ("PLACE 1, 2, NORTH", 1,2,"NORTH"), ("PLACE 1 2 NORTH", None,None,None)
 ])
@@ -44,7 +44,7 @@ def test_commands_before_place(command, e_x, e_y, e_f):
 
 # test boundaries
 @pytest.mark.parametrize("x,y,expected", [
-    (0, 0, True), (4, 4, True), (-1, 0, False), (0, 5, False), (5, 0, False),
+    (0, 0, True), (4, 4, True), (-1, 0, False), (0, 5, False), (5, 0, False)
 ])
 def test_check_bound(x, y, expected):
     assert check_bound(x, y) is expected
@@ -54,11 +54,24 @@ def test_place_out_of_bounds_ignored():
     robot.place("5,5,NORTH")
     assert robot.x is None
 
-def test_move_blocked_at_edge():
+# test movement
+@pytest.mark.parametrize("start, expected", [
+    ("0,0,WEST", (0, 0)), ("0,0,SOUTH", (0, 0)), ("4,4,NORTH", (4, 4)), ("4,4,EAST", (4, 4))
+])
+def test_move_blocked_at_edge(start, expected):
     robot = Robot()
-    robot.place("0,4,NORTH")
+    robot.place(start)
     robot.move()
-    assert (robot.x, robot.y) == (0, 4)
+    assert (robot.x, robot.y) == expected
+
+@pytest.mark.parametrize("start, expected", [
+    ("2,2,NORTH", (2, 3)), ("2,2,EAST", (3, 2)), ("2,2,SOUTH", (2, 1)), ("2,2,WEST", (1, 2))
+])
+def test_move_each_heading(start, expected):
+    robot = Robot()
+    robot.place(start)
+    robot.move()
+    assert (robot.x, robot.y) == expected
 
 # tests for rotations
 def test_rotation_loop_left():

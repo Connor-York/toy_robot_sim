@@ -31,8 +31,8 @@ class Robot():
         try:
             x = int(comm[0])
             y = int(comm[1])
-        except:
-            print(f" - ERROR: input must be PLACE X,Y,F where X,Y are integers -\n")
+        except (ValueError, IndexError):
+            print(" - ERROR: input must be PLACE X,Y,F where X,Y are integers -\n")
             return
         f = comm[2].strip()
 
@@ -106,7 +106,7 @@ def command_func(command, robot):
             case "REPORT":
                 robot.report()
             case "QUIT":
-                quit()
+                sys.exit()
             case _:
                 print(" - ERROR: unrecognised input -\n")
     elif command[0] == "QUIT":
@@ -133,7 +133,11 @@ QUIT          Exit program
 """)
     print("Enter command: ")
     while True: 
-        command = input("> ")
+        try:
+            command = input("> ")
+        except (KeyboardInterrupt):
+            print()
+            break
         command_func(command,robot)
 
 
