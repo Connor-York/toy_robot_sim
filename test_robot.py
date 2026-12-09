@@ -17,7 +17,7 @@ def test_place_input_format(command, e_x, e_y, e_f):
 
 # test input for invalid "place" inputs: non integers for x,y and invalid headings
 @pytest.mark.parametrize("command, e_x, e_y, e_f", [
-    ("place 1,2,3", None, None, None), ("place 0.2,0.3,north", None, None, None), ("place alpha,beta,north", None, None, None)
+    ("place 1,2,3", None, None, None), ("place 0.2,0.3,north", None, None, None), ("place alpha,beta,north", None, None, None), ("place", None, None, None)
 ])
 def test_place_input_values(command, e_x, e_y, e_f):
     robot = Robot()
@@ -65,22 +65,41 @@ def test_rotation_loop_left():
     robot = Robot()
     robot.place("3,3,NORTH")
 
-    for i in range(4):
+    for i in range(5):
         robot.left()
 
-    assert robot.f == "NORTH"
+    assert robot.f == "WEST"
     assert (robot.x, robot.y) == (3,3)
 
 def test_rotation_loop_right():
     robot = Robot()
     robot.place("3,3,NORTH")
 
-    for i in range(4):
+    for i in range(5):
         robot.right()
 
-    assert robot.f == "NORTH"
+    assert robot.f == "EAST"
     assert (robot.x, robot.y) == (3,3)
 
 # test for invalid commands after first placement
+@pytest.mark.parametrize("command", [
+    ("mvoe"), ("loft"), ("32"),
+])
+def test_invalid_commands(capsys, command):
+    robot = Robot()
+    robot.place("1,2,NORTH")
+    command_func(command, robot)
+
+    assert (robot.x, robot.y, robot.f) == (1,2,"NORTH")
+    assert "ERROR: unrecognised input" in capsys.readouterr().out
 
 # test for example command lists
+@pytest.mark.parametrize("commands, expected", [
+    (["place 0,0,north","move", "report"], "0, 1, NORTH"), (["place 0,0,north","left", "report"], "0, 0, WEST"), (["place 1,2,east","move", "move", "left", "move", "report"], "3, 3, NORTH"), (["move","place 0,3,west", "move", "place 10,10,north", "right", "move", "report"], "0, 4, NORTH")
+])
+def test_command_list(capsys, commands, expected):
+    robot = Robot()
+    for command in commands:
+        command_func(command, robot)
+
+    assert expected in capsys.readouterr().out
