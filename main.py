@@ -28,9 +28,13 @@ class Robot():
         Assumes input of "X,Y,F" e.g. "1,1,NORTH"
         """
         comm = comm.split(",")
-        x = int(comm[0])
-        y = int(comm[1])
-        f = comm[2]
+        try:
+            x = int(comm[0])
+            y = int(comm[1])
+        except:
+            print(" - ERROR: input must be PLACE X,Y,F -\n")
+            return
+        f = comm[2].strip()
 
         if not check_bound(x, y):
             print(f" - ERROR: placement {x,y} out of bounds -\n")
